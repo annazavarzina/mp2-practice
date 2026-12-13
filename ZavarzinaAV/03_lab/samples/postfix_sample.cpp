@@ -1,0 +1,30 @@
+#include <windows.h>
+#include <iostream>
+#include <vector>
+#include <clocale>
+#include "postfix_form.h"
+int main()
+{
+    //setlocale(LC_ALL, "Russian");
+    SetConsoleCP(CP_UTF8);
+    SetConsoleOutputCP(CP_UTF8);
+    setlocale(LC_ALL, ".UTF8");
+
+    string expression;
+
+    cout << "Введите выражение: ";
+    cin >> expression;
+
+    ArithmeticExpression ae(expression);
+
+    cout << "\nПостфиксная форма: "
+        << ae.GetPostfix() << endl;
+
+    vector<pair<char, double>> vars = ae.MakeVectorPair();
+
+    double result = ae.Compute(vars);
+
+    cout << "\nРезультат: " << result << endl;
+
+    return 0;
+}
