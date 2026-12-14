@@ -19,10 +19,12 @@ private:
     void MoveRemainingOperators();
     bool FindVariableValue(char name,const vector<pair<char, double>>& vars,double& value);
     double Calculate(char op, double a, double b);
+    void CheckExpression() const;
 
 public:
     ArithmeticExpression(const string& ex);
     string GetPostfix();
     double Compute(const vector<pair<char, double>>& vars);
     vector<pair<char, double>> MakeVectorPair();
+    vector<char> GetUnique();
 };

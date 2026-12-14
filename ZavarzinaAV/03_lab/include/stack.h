@@ -26,6 +26,7 @@ public:
     bool is_empty() const;
     void clear();
 
+    bool operator==(const Stack<T>& s)const;
     Stack<T>& operator=(const Stack<T>& s);
     Stack<T>& operator=(Stack<T>&& s);
 };
@@ -105,6 +106,20 @@ T Stack<T>::top() const
     return st[top_idx];
 }
 
+template<typename T>
+bool Stack<T>::operator==(const Stack<T>& s) const
+{
+    if (size != s.size || top_idx != s.top_idx)
+        return false;
+
+    for (int i = 0; i <= top_idx; i++)
+    {
+        if (st[i] != s.st[i])
+            return false;
+    }
+
+    return true;
+}
 
 // Проверка заполненности
 template<typename T>

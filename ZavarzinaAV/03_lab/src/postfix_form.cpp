@@ -12,6 +12,7 @@ ArithmeticExpression::ArithmeticExpression(const string& ex)
 
 string ArithmeticExpression::GetPostfix(){
 
+    CheckExpression();
     operatorStack.clear();
     postfixStack.clear();
 
@@ -217,4 +218,69 @@ double ArithmeticExpression::Calculate(char op, double a, double b) {
     default:
         throw std::runtime_error("Unknown operator");
     }
+}
+
+//A+B*A
+vector<char> ArithmeticExpression::GetUnique()
+{
+    vector<char> result;
+
+    for (char c : expression)
+    {
+        if (isalpha(static_cast<unsigned char>(c)))
+        {
+            if (find(result.begin(), result.end(), c) == result.end())
+                result.push_back(c);
+        }
+    }
+
+    return result;
+}
+
+void ArithmeticExpression::CheckExpression() const
+{
+    bool expectOperand = true;
+    int brackets = 0;
+
+    for (char c : expression)
+    {
+        if (isspace(static_cast<unsigned char>(c)))
+            continue;
+
+        if (isalpha(static_cast<unsigned char>(c)))
+        {
+            if (!expectOperand)
+                throw runtime_error("Incorrect expression");
+
+            expectOperand = false;
+        }
+        else if (c == '(')
+        {
+            if (!expectOperand)
+                throw runtime_error("Incorrect expression");
+
+            brackets++;
+            expectOperand = true;
+        }
+        else if (c == ')')
+        {
+            if (expectOperand || brackets == 0)
+                throw runtime_error("Incorrect expression");
+
+            brackets--;
+            expectOperand = false;
+        }
+        else if (c == '+' || c == '-' || c == '*' || c == '/')
+        {
+            if (expectOperand)
+                throw runtime_error("Incorrect expression");
+
+            expectOperand = true;
+        }
+        else
+            throw runtime_error("Incorrect symbol");
+    }
+
+    if (expectOperand || brackets != 0)
+        throw runtime_error("Incorrect expression");
 }
