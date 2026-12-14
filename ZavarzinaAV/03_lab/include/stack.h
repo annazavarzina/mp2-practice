@@ -24,7 +24,6 @@ public:
 
     bool is_full() const;
     bool is_empty() const;
-    void clear();
 
     bool operator==(const Stack<T>& s)const;
     Stack<T>& operator=(const Stack<T>& s);

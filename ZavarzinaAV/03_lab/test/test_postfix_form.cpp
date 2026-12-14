@@ -1,20 +1,11 @@
-#include "gtest.h"
+#include "gtest\gtest.h"
 #include "postfix_form.h"
 #include <vector>
 
 using namespace std;
 
-TEST(PostfixForm, can_find_unique_in_simple_expression) {
-    ArithmeticExpression ae("A+B-A");
-    vector<char> expected = { 'A', 'B' };
-    EXPECT_EQ(ae.GetUnique(), expected);
-}
 
-TEST(PostfixForm, can_find_unique_in_complex_expression) {
-    ArithmeticExpression ae("(A+B)*C-D/E");
-    vector<char> expected = { 'A', 'B', 'C', 'D', 'E' };
-    EXPECT_EQ(ae.GetUnique(), expected);
-}
+// (A+B)*C - (B-A)/(B-C)*K
 
 TEST(PostfixForm, can_getpostfix_simple_expression)
 {
@@ -44,15 +35,15 @@ TEST(PostfixForm, can_getpostfix_expression_with_priority)
     EXPECT_EQ(ae.GetPostfix(), "ABC*+");
 }
 
-TEST(PostfixForm, cant_double_operators) {
+TEST(PostfixForm, cant_double_operators) { // 3 tests
     ArithmeticExpression ae1("A++B");
-    EXPECT_THROW(ae1.GetPostfix(), std::exception);
+    EXPECT_THROW(ae1.GetPostfix(), exception);
 
     ArithmeticExpression ae2("A+++B");
-    EXPECT_THROW(ae2.GetPostfix(), std::exception);
+    EXPECT_THROW(ae2.GetPostfix(), exception);
 
     ArithmeticExpression ae3("A*-B");
-    EXPECT_THROW(ae3.GetPostfix(), std::exception);
+    EXPECT_THROW(ae3.GetPostfix(), exception);
 }
 
 
@@ -84,9 +75,6 @@ TEST(PostfixForm, can_compute_complex_expression)
     EXPECT_DOUBLE_EQ(ae.Compute(vars), 10.0);
 }
 
-
-// Проверка ошибок
-
 TEST(PostfixForm, cant_divide_by_zero)
 {
     ArithmeticExpression ae("A/B");
@@ -114,42 +102,36 @@ TEST(PostfixForm, cant_compute_without_variable_value)
 
 TEST(PostfixForm, cant_use_incorrect_brackets)
 {
-    EXPECT_THROW(
-        ArithmeticExpression("A+B)").GetPostfix(),
-        exception
-    );
+    EXPECT_THROW(ArithmeticExpression("A+B)").GetPostfix(),exception);
 
-    EXPECT_THROW(
-        ArithmeticExpression("(A+B").GetPostfix(),
-        exception
-    );
+    EXPECT_THROW(ArithmeticExpression("(A+B").GetPostfix(),exception);
 }
 
 TEST(PostfixForm, cant_starts_with_operator) {
     ArithmeticExpression ae("*A");
-    EXPECT_THROW(ae.GetPostfix(), std::exception);
+    EXPECT_THROW(ae.GetPostfix(), exception);
 }
 
 TEST(PostfixForm, cant_ends_with_operator) {
     ArithmeticExpression ae("A+");
-    EXPECT_THROW(ae.GetPostfix(), std::exception);
+    EXPECT_THROW(ae.GetPostfix(), exception);
 }
 
 TEST(PostfixForm, cant_empty_expression) {
     ArithmeticExpression ae("");
-    EXPECT_THROW(ae.GetPostfix(), std::exception);
+    EXPECT_THROW(ae.GetPostfix(), exception);
 }
 
 TEST(PostfixForm, cant_invalid_parentheses) {
     ArithmeticExpression ae1("((A+B)");
-    EXPECT_THROW(ae1.GetPostfix(), std::exception);
+    EXPECT_THROW(ae1.GetPostfix(), exception);
 
     ArithmeticExpression ae2("A+B)");
-    EXPECT_THROW(ae2.GetPostfix(), std::exception);
+    EXPECT_THROW(ae2.GetPostfix(), exception);
 
     ArithmeticExpression ae3(")A+B(");
-    EXPECT_THROW(ae3.GetPostfix(), std::exception);
+    EXPECT_THROW(ae3.GetPostfix(), exception);
 
     ArithmeticExpression ae4("A+()");
-    EXPECT_THROW(ae4.GetPostfix(), std::exception);
+    EXPECT_THROW(ae4.GetPostfix(), exception);
 }

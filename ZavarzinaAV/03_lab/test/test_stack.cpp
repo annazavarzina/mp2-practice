@@ -1,4 +1,4 @@
-#include "gtest.h"
+#include "gtest\gtest.h"
 #include "Stack.h"
 
 TEST(Stack, can_create_stack_with_positive_length)
@@ -147,6 +147,6 @@ TEST(Stack, can_push_element_after_clear)
     s.push(10);
     s.clear();
 
-    ASSERT_NO_THROW(s.push(20));
+    s.push(20);
     EXPECT_EQ(s.top(), 20);
 }

@@ -10,10 +10,10 @@ class ArithmeticExpression
 {
 private:
     string expression;
-    Stack<char> operatorStack;
-    Stack<char> postfixStack;
+    Stack<char> operatorStack; // перенести во внутрь методов
+    Stack<char> postfixStack; // перенести во внутрь методов
 
-    int Priority(char op);
+    int Priority(char op) const;
     void ProcessOperator(char op);
     void ProcessClosingBracket();
     void MoveRemainingOperators();
@@ -23,8 +23,8 @@ private:
 
 public:
     ArithmeticExpression(const string& ex);
-    string GetPostfix();
-    double Compute(const vector<pair<char, double>>& vars);
-    vector<pair<char, double>> MakeVectorPair();
-    vector<char> GetUnique();
+    string GetPostfix(); // const
+    double Compute(const vector<pair<char, double>>& vars); // const
+    vector<pair<char, double>> MakeVectorPair(); // const
+    vector<char> GetUnique(); // const private
 };

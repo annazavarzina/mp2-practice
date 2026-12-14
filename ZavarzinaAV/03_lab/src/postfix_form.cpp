@@ -158,6 +158,7 @@ void ArithmeticExpression::ProcessOperator(char op) {
 
 
 void ArithmeticExpression::ProcessClosingBracket() {
+
     while (!operatorStack.is_empty() && operatorStack.top() != '(') {
 
         postfixStack.push(operatorStack.top());
@@ -172,6 +173,7 @@ void ArithmeticExpression::ProcessClosingBracket() {
 
 
 void ArithmeticExpression::MoveRemainingOperators() {
+
     while (!operatorStack.is_empty()) {
 
         if (operatorStack.top() == '(')
@@ -221,57 +223,56 @@ double ArithmeticExpression::Calculate(char op, double a, double b) {
 }
 
 //A+B*A
-vector<char> ArithmeticExpression::GetUnique()
-{
+vector<char> ArithmeticExpression::GetUnique(){
+
     vector<char> result;
 
-    for (char c : expression)
-    {
-        if (isalpha(static_cast<unsigned char>(c)))
-        {
+    for (char c : expression){
+
+        if (isalpha(static_cast<unsigned char>(c))){
+
             if (find(result.begin(), result.end(), c) == result.end())
                 result.push_back(c);
         }
     }
-
     return result;
 }
 
-void ArithmeticExpression::CheckExpression() const
-{
+void ArithmeticExpression::CheckExpression() const{
+
     bool expectOperand = true;
     int brackets = 0;
 
-    for (char c : expression)
-    {
+    for (char c : expression){
+
         if (isspace(static_cast<unsigned char>(c)))
             continue;
 
-        if (isalpha(static_cast<unsigned char>(c)))
-        {
+        if (isalpha(static_cast<unsigned char>(c))){
+
             if (!expectOperand)
                 throw runtime_error("Incorrect expression");
 
             expectOperand = false;
         }
-        else if (c == '(')
-        {
+        else if (c == '('){
+
             if (!expectOperand)
                 throw runtime_error("Incorrect expression");
 
             brackets++;
             expectOperand = true;
         }
-        else if (c == ')')
-        {
+        else if (c == ')'){
+
             if (expectOperand || brackets == 0)
                 throw runtime_error("Incorrect expression");
 
             brackets--;
             expectOperand = false;
         }
-        else if (c == '+' || c == '-' || c == '*' || c == '/')
-        {
+        else if (c == '+' || c == '-' || c == '*' || c == '/'){
+
             if (expectOperand)
                 throw runtime_error("Incorrect expression");
 
