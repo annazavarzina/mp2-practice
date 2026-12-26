@@ -3,28 +3,29 @@
 #include <vector>
 #include <clocale>
 #include "postfix_form.h"
+
 int main()
 {
-    //setlocale(LC_ALL, "Russian");
     SetConsoleCP(CP_UTF8);
     SetConsoleOutputCP(CP_UTF8);
     setlocale(LC_ALL, ".UTF8");
 
-    string expression;
+    try {
+        string expression;
+        cout << "Введите выражение: ";
+        getline(cin, expression);
 
-    cout << "Введите выражение: ";
-    cin >> expression;
+        ArithmeticExpression ae(expression);
+        cout << "\nПостфиксная форма: " << ae.GetPostfix() << endl;
 
-    ArithmeticExpression ae(expression);
-
-    cout << "\nПостфиксная форма: "
-        << ae.GetPostfix() << endl;
-
-    vector<pair<char, double>> vars = ae.MakeVectorPair();
-
-    double result = ae.Compute(vars);
-
-    cout << "\nРезультат: " << result << endl;
+        vector<pair<char, double>> vars = ae.MakeVectorPair();
+        const double result = ae.Compute(vars);
+        cout << "\nРезультат: " << result << endl;
+    }
+    catch (const exception& error) {
+        cerr << "\nОшибка: " << error.what() << endl;
+        return 1;
+    }
 
     return 0;
 }

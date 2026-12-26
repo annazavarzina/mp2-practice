@@ -1,0 +1,5 @@
+if(EXISTS "C:/Users/Lenovo/Desktop/Zavarzina/mp2-practice/ZavarzinaAV/03_lab/sln/test/test_postfix_form_e3b0c442_Release_tests.cmake")
+  include("C:/Users/Lenovo/Desktop/Zavarzina/mp2-practice/ZavarzinaAV/03_lab/sln/test/test_postfix_form_e3b0c442_Release_tests.cmake")
+else()
+  add_test(test_postfix_form_NOT_BUILT test_postfix_form_NOT_BUILT)
+endif()

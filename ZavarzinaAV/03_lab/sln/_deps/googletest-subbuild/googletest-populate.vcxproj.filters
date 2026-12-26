@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\Lenovo\Desktop\Zavarzina\mp2-practice\ZavarzinaAV\03_lab\sln\_deps\googletest-subbuild\CMakeFiles\3c03335ba85d0ed65936386cd534147d\googletest-populate-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\Lenovo\Desktop\Zavarzina\mp2-practice\ZavarzinaAV\03_lab\sln\_deps\googletest-subbuild\CMakeFiles\3c03335ba85d0ed65936386cd534147d\googletest-populate-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\Lenovo\Desktop\Zavarzina\mp2-practice\ZavarzinaAV\03_lab\sln\_deps\googletest-subbuild\CMakeFiles\3c03335ba85d0ed65936386cd534147d\googletest-populate-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\Lenovo\Desktop\Zavarzina\mp2-practice\ZavarzinaAV\03_lab\sln\_deps\googletest-subbuild\CMakeFiles\3c03335ba85d0ed65936386cd534147d\googletest-populate-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\Lenovo\Desktop\Zavarzina\mp2-practice\ZavarzinaAV\03_lab\sln\_deps\googletest-subbuild\CMakeFiles\3c03335ba85d0ed65936386cd534147d\googletest-populate-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\Lenovo\Desktop\Zavarzina\mp2-practice\ZavarzinaAV\03_lab\sln\_deps\googletest-subbuild\CMakeFiles\3c03335ba85d0ed65936386cd534147d\googletest-populate-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\Lenovo\Desktop\Zavarzina\mp2-practice\ZavarzinaAV\03_lab\sln\_deps\googletest-subbuild\CMakeFiles\3c03335ba85d0ed65936386cd534147d\googletest-populate-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\Lenovo\Desktop\Zavarzina\mp2-practice\ZavarzinaAV\03_lab\sln\_deps\googletest-subbuild\CMakeFiles\3c03335ba85d0ed65936386cd534147d\googletest-populate-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\Lenovo\Desktop\Zavarzina\mp2-practice\ZavarzinaAV\03_lab\sln\_deps\googletest-subbuild\CMakeFiles\888167688078e2b4ac0b10ed845cdfc9\googletest-populate-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\Lenovo\Desktop\Zavarzina\mp2-practice\ZavarzinaAV\03_lab\sln\_deps\googletest-subbuild\CMakeFiles\2968e80e7204514017d2b0fbf66ce3eb\googletest-populate.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\Lenovo\Desktop\Zavarzina\mp2-practice\ZavarzinaAV\03_lab\sln\_deps\googletest-subbuild\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\Lenovo\Desktop\Zavarzina\mp2-practice\ZavarzinaAV\03_lab\sln\_deps\googletest-subbuild\CMakeFiles\googletest-populate" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{7566A5E2-9662-3969-BD47-4356F4D1EF6A}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

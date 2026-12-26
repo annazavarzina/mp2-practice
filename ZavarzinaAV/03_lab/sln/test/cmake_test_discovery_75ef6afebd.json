@@ -1,0 +1,169 @@
+{
+  "tests": 29,
+  "name": "AllTests",
+  "testsuites": [
+    {
+      "name": "PostfixForm",
+      "tests": 7,
+      "testsuite": [
+        {
+          "name": "preserves_legacy_variable_expressions",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_postfix_form.cpp",
+          "line": 5
+        },
+        {
+          "name": "converts_unary_minus",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_postfix_form.cpp",
+          "line": 11
+        },
+        {
+          "name": "converts_numeric_expressions",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_postfix_form.cpp",
+          "line": 18
+        },
+        {
+          "name": "computes_numeric_expressions",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_postfix_form.cpp",
+          "line": 23
+        },
+        {
+          "name": "computes_variable_expressions",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_postfix_form.cpp",
+          "line": 31
+        },
+        {
+          "name": "rejects_invalid_expressions",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_postfix_form.cpp",
+          "line": 36
+        },
+        {
+          "name": "rejects_division_by_zero_and_missing_variables",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_postfix_form.cpp",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "name": "Stack",
+      "tests": 16,
+      "testsuite": [
+        {
+          "name": "can_create_stack_with_positive_length",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_stack.cpp",
+          "line": 4
+        },
+        {
+          "name": "cant_create_stack_with_too_large_length",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_stack.cpp",
+          "line": 9
+        },
+        {
+          "name": "cant_create_stack_with_zero_length",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_stack.cpp",
+          "line": 14
+        },
+        {
+          "name": "throws_when_create_stack_with_negative_length",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_stack.cpp",
+          "line": 19
+        },
+        {
+          "name": "can_create_copied_stack",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_stack.cpp",
+          "line": 24
+        },
+        {
+          "name": "copied_stack_is_equal_to_source_one",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_stack.cpp",
+          "line": 30
+        },
+        {
+          "name": "copied_stack_has_its_own_memory",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_stack.cpp",
+          "line": 42
+        },
+        {
+          "name": "can_assign_stack",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_stack.cpp",
+          "line": 53
+        },
+        {
+          "name": "can_assign_stack_to_itself",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_stack.cpp",
+          "line": 65
+        },
+        {
+          "name": "can_push_element",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_stack.cpp",
+          "line": 75
+        },
+        {
+          "name": "cant_push_element_when_stack_is_full",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_stack.cpp",
+          "line": 82
+        },
+        {
+          "name": "can_pop_element",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_stack.cpp",
+          "line": 92
+        },
+        {
+          "name": "cant_pop_element_when_stack_is_empty",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_stack.cpp",
+          "line": 100
+        },
+        {
+          "name": "top_element_changes_after_pop",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_stack.cpp",
+          "line": 107
+        },
+        {
+          "name": "can_get_top_element",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_stack.cpp",
+          "line": 118
+        },
+        {
+          "name": "cant_get_top_element_when_stack_is_empty",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_stack.cpp",
+          "line": 126
+        }
+      ]
+    },
+    {
+      "name": "Tokenizer",
+      "tests": 6,
+      "testsuite": [
+        {
+          "name": "splits_variables_and_operators",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_token.cpp",
+          "line": 5
+        },
+        {
+          "name": "recognizes_integer_and_decimal_numbers",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_token.cpp",
+          "line": 13
+        },
+        {
+          "name": "recognizes_unary_minus",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_token.cpp",
+          "line": 22
+        },
+        {
+          "name": "supports_unary_minus_before_parentheses_and_repetition",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_token.cpp",
+          "line": 29
+        },
+        {
+          "name": "ignores_spaces",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_token.cpp",
+          "line": 36
+        },
+        {
+          "name": "rejects_invalid_expressions",
+          "file": "C:\\Users\\Lenovo\\Desktop\\Zavarzina\\mp2-practice\\ZavarzinaAV\\03_lab\\test\\test_token.cpp",
+          "line": 40
+        }
+      ]
+    }
+  ]
+}

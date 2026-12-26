@@ -1,0 +1,10 @@
+^C:\USERS\LENOVO\DESKTOP\ZAVARZINA\MP2-PRACTICE\ZAVARZINAAV\03_LAB\SLN\_DEPS\GOOGLETEST-SUBBUILD\CMAKEFILES\2968E80E7204514017D2B0FBF66CE3EB\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/Lenovo/Desktop/Zavarzina/mp2-practice/ZavarzinaAV/03_lab/sln/_deps/googletest-subbuild -BC:/Users/Lenovo/Desktop/Zavarzina/mp2-practice/ZavarzinaAV/03_lab/sln/_deps/googletest-subbuild --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/Lenovo/Desktop/Zavarzina/mp2-practice/ZavarzinaAV/03_lab/sln/_deps/googletest-subbuild/googletest-populate.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
