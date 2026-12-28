@@ -2,6 +2,7 @@
 
 #include <string>
 #include <vector>
+using namespace std;
 
 enum class LexemeType {
     Number,
@@ -14,14 +15,12 @@ enum class LexemeType {
 
 struct Token {
     LexemeType kind;
-    std::string text;
+    string text;
 
-    Token(LexemeType token_kind, const std::string& token_text)
-        : kind(token_kind), text(token_text) {}
+    Token(LexemeType token_kind, const string& token_text): kind(token_kind), text(token_text) {}
 };
 
 class Tokenizer {
 public:
-    // Разбивает выражение на числа, переменные, операторы и скобки.
-    static std::vector<Token> Tokenize(const std::string& expression);
+    static vector<Token> Tokenize(const string& expression);
 };

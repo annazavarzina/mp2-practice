@@ -7,8 +7,8 @@
 #include <string>
 
 namespace {
-int Priority(const Token& token)
-{
+int Priority(const Token& token){
+
     if (token.kind == LexemeType::UnaryMinus)
         return 3;
     if (token.kind != LexemeType::BinaryOperator)
@@ -23,19 +23,17 @@ int Priority(const Token& token)
     }
 }
 
-bool IsRightAssociative(const Token& token)
-{
+bool IsRightAssociative(const Token& token){
+
     return token.kind == LexemeType::UnaryMinus;
 }
 }
 
 ArithmeticExpression::ArithmeticExpression(const string& ex)
-    : expression(ex)
-{
-}
+    : expression(ex){}
 
-vector<Token> ArithmeticExpression::ToPostfixTokens() const
-{
+vector<Token> ArithmeticExpression::ToPostfixTokens() const{
+
     const vector<Token> input = Tokenizer::Tokenize(expression);
     vector<Token> output;
     vector<Token> operators;
@@ -79,8 +77,8 @@ vector<Token> ArithmeticExpression::ToPostfixTokens() const
 string ArithmeticExpression::GetPostfix() const
 {
     const vector<Token> postfix = ToPostfixTokens();
-    const bool hasNumber = any_of(postfix.begin(), postfix.end(),
-        [](const Token& token) { return token.kind == LexemeType::Number; });
+    const bool hasNumber = any_of(postfix.begin(), postfix.end(),[](const Token& token){
+        return token.kind == LexemeType::Number; });
 
     string result;
     for (const Token& token : postfix) {
@@ -99,14 +97,14 @@ double ArithmeticExpression::Compute(const vector<pair<char, double>>& vars) con
 
     for (const Token& token : postfix) {
         if (token.kind == LexemeType::Number) {
-            try {
+            if (token.kind == LexemeType::Number) {
                 std::size_t parsed = 0;
                 const double number = std::stod(token.text, &parsed);
+
                 if (parsed != token.text.size())
-                    throw runtime_error("Invalid number");
+                    throw runtime_error("Invalid number: " + token.text);
+
                 values.push_back(number);
-            } catch (const std::exception&) {
-                throw runtime_error("Invalid numeric token");
             }
         } else if (token.kind == LexemeType::Variable) {
             double value = 0.0;

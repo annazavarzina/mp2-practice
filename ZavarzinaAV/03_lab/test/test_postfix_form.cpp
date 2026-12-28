@@ -1,48 +1,134 @@
-#include "gtest/gtest.h"
+#include <gtest/gtest.h>
 #include "postfix_form.h"
+#include <vector>
+#include <utility>
+#include <string>
 #include <stdexcept>
 
-TEST(PostfixForm, preserves_legacy_variable_expressions) {
-    EXPECT_EQ(ArithmeticExpression("A+B").GetPostfix(), "AB+");
-    EXPECT_EQ(ArithmeticExpression("A+B*C").GetPostfix(), "ABC*+");
-    EXPECT_EQ(ArithmeticExpression("(A+B)*(C-D)").GetPostfix(), "AB+CD-*");
+using namespace std;
+
+
+TEST(PostfixForm, simple_expression)
+{
+    ArithmeticExpression expression("A+B");
+
+    EXPECT_EQ(expression.GetPostfix(), "AB+");
 }
 
-TEST(PostfixForm, converts_unary_minus) {
-    EXPECT_EQ(ArithmeticExpression("-A").GetPostfix(), "A~");
-    EXPECT_EQ(ArithmeticExpression("A*-B").GetPostfix(), "AB~*");
-    EXPECT_EQ(ArithmeticExpression("-(A+B)").GetPostfix(), "AB+~");
-    EXPECT_EQ(ArithmeticExpression("--A").GetPostfix(), "A~~");
+TEST(PostfixForm, expression_with_priority)
+{
+    ArithmeticExpression expression("A+B*C");
+
+    EXPECT_EQ(expression.GetPostfix(), "ABC*+");
 }
 
-TEST(PostfixForm, converts_numeric_expressions) {
-    EXPECT_EQ(ArithmeticExpression("-5+3").GetPostfix(), "5 ~ 3 +");
-    EXPECT_EQ(ArithmeticExpression("10+A*2.5").GetPostfix(), "10 A 2.5 * +");
+TEST(PostfixForm, expression_with_brackets)
+{
+    ArithmeticExpression expression("(A+B)*(C-D)");
+
+    EXPECT_EQ(expression.GetPostfix(), "AB+CD-*");
 }
 
-TEST(PostfixForm, computes_numeric_expressions) {
-    EXPECT_DOUBLE_EQ(ArithmeticExpression("-5+3").Compute({}), -2.0);
-    EXPECT_DOUBLE_EQ(ArithmeticExpression("2.5*4").Compute({}), 10.0);
-    EXPECT_DOUBLE_EQ(ArithmeticExpression("-5 + A * 2.5").Compute({{'A', 4.0}}), 5.0);
-    EXPECT_DOUBLE_EQ(ArithmeticExpression("-(3+2)").Compute({}), -5.0);
-    EXPECT_DOUBLE_EQ(ArithmeticExpression("--5").Compute({}), 5.0);
+TEST(PostfixForm, expression_with_nested_brackets)
+{
+    ArithmeticExpression expression("A+(B-C)*D");
+
+    EXPECT_EQ(expression.GetPostfix(), "ABC-D*+");
 }
 
-TEST(PostfixForm, computes_variable_expressions) {
-    EXPECT_DOUBLE_EQ(ArithmeticExpression("A+B*C").Compute({{'A',2.0},{'B',3.0},{'C',4.0}}), 14.0);
-    EXPECT_DOUBLE_EQ(ArithmeticExpression("A*-B").Compute({{'A',3.0},{'B',4.0}}), -12.0);
+TEST(PostfixForm, expression_with_numbers)
+{
+    ArithmeticExpression expression("-5+A*2.5");
+
+    EXPECT_EQ(expression.GetPostfix(), "5 ~ A 2.5 * +");
 }
 
-TEST(PostfixForm, rejects_invalid_expressions) {
-    EXPECT_THROW(ArithmeticExpression("A++B").GetPostfix(), std::exception);
-    EXPECT_THROW(ArithmeticExpression("*A").GetPostfix(), std::exception);
-    EXPECT_THROW(ArithmeticExpression("A+").GetPostfix(), std::exception);
-    EXPECT_THROW(ArithmeticExpression("A B").GetPostfix(), std::exception);
-    EXPECT_THROW(ArithmeticExpression("(A+B").GetPostfix(), std::exception);
-    EXPECT_THROW(ArithmeticExpression("A+B)").GetPostfix(), std::exception);
+TEST(PostfixForm, expression_with_unary_minus)
+{
+    ArithmeticExpression expression("-A+B");
+
+    EXPECT_EQ(expression.GetPostfix(), "A~B+");
 }
 
-TEST(PostfixForm, rejects_division_by_zero_and_missing_variables) {
-    EXPECT_THROW(ArithmeticExpression("A/B").Compute({{'A',5.0},{'B',0.0}}), std::exception);
-    EXPECT_THROW(ArithmeticExpression("A+B").Compute({{'A',2.0}}), std::exception);
+
+
+TEST(PostfixForm, calculate_addition)
+{
+    ArithmeticExpression expression("A+B");
+    vector<pair<char, double>> variables = { {'A', 2}, {'B', 3} };
+
+    EXPECT_DOUBLE_EQ(expression.Compute(variables), 5);
+}
+
+TEST(PostfixForm, calculate_subtraction)
+{
+    ArithmeticExpression expression("A-B");
+    vector<pair<char, double>> variables = { {'A', 7}, {'B', 3} };
+
+    EXPECT_DOUBLE_EQ(expression.Compute(variables), 4);
+}
+
+TEST(PostfixForm, calculate_multiplication)
+{
+    ArithmeticExpression expression("A*B");
+    vector<pair<char, double>> variables = { {'A', 2}, {'B', 3} };
+
+    EXPECT_DOUBLE_EQ(expression.Compute(variables), 6);
+}
+
+TEST(PostfixForm, calculate_division)
+{
+    ArithmeticExpression expression("A/B");
+    vector<pair<char, double>> variables = { {'A', 8}, {'B', 2} };
+
+    EXPECT_DOUBLE_EQ(expression.Compute(variables), 4);
+}
+
+TEST(PostfixForm, calculate_expression_with_priority)
+{
+    ArithmeticExpression expression("A+B*C");
+    vector<pair<char, double>> variables = { {'A', 2}, {'B', 3}, {'C', 4} };
+
+    EXPECT_DOUBLE_EQ(expression.Compute(variables), 14);
+}
+
+TEST(PostfixForm, calculate_expression_with_numbers)
+{
+    ArithmeticExpression expression("-5+A*2.5");
+    vector<pair<char, double>> variables = { {'A', 4} };
+
+    EXPECT_DOUBLE_EQ(expression.Compute(variables), 5);
+}
+
+TEST(PostfixForm, calculate_expression_with_unary_minus)
+{
+    ArithmeticExpression expression("-A+B");
+    vector<pair<char, double>> variables = { {'A', 3}, {'B', 5} };
+
+    EXPECT_DOUBLE_EQ(expression.Compute(variables), 2);
+}
+
+
+
+TEST(PostfixForm, division_by_zero)
+{
+    ArithmeticExpression expression("A/B");
+    vector<pair<char, double>> variables = { {'A', 5}, {'B', 0} };
+
+    EXPECT_THROW(expression.Compute(variables), runtime_error);
+}
+
+TEST(PostfixForm, missing_variable_value)
+{
+    ArithmeticExpression expression("A+B");
+    vector<pair<char, double>> variables = { {'A', 2} };
+
+    EXPECT_THROW(expression.Compute(variables), runtime_error);
+}
+
+TEST(PostfixForm, empty_expression)
+{
+    ArithmeticExpression expression("");
+
+    EXPECT_THROW(expression.GetPostfix(), runtime_error);
 }

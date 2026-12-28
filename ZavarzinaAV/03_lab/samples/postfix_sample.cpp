@@ -9,6 +9,7 @@ int main()
     SetConsoleCP(CP_UTF8);
     SetConsoleOutputCP(CP_UTF8);
     setlocale(LC_ALL, ".UTF8");
+    setlocale(LC_NUMERIC, "C");
 
     try {
         string expression;
